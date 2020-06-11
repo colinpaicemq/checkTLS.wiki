@@ -20,7 +20,7 @@ You can use additional keywords for example
 - -Djava.security.properties=/home/colinpaice/eclipse-workspace-C/sslJava/bin/serverdisabled.properties
 
 ## Contents of property file
-
+[zzz](contents of properties file)
 
 statements in <...> are optional 
  
