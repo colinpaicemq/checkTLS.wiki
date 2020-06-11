@@ -20,31 +20,30 @@ You can use additional keywords for example
 - -Djava.security.properties=/home/colinpaice/eclipse-workspace-C/sslJava/bin/serverdisabled.properties
 
 ## Contents of property file
-
-- # this line is ignored
-- // this line is ignored
-- checkKS=1
-- checkTS=1
-- tracetrust=0
-- port=8443
+statements in <...> are optional 
+ 
+- // this line is ignored, so are lines beginning with #
+- <checkKS=1 validate and display the keystore>
+- <checkTS=1 validate and display the trust store>
+- port=8443 the port to be used for client and server 
 - # host is used by the client
-- host=localhost
+- host=localhost the host name to be used by the client
 - # define where the certificate to be used is stored
 - javax.net.ssl.keyStorePassword=password
 - javax.net.ssl.keyStoreType=pkcs12
 - javax.net.ssl.keyStore=/home/colinpaice/ssl/ssl2/rsapss.p12
-- alias=usethisone
+- <alias=usethisone> if the keystore has more than one entry, specify the entry to use
 # define where the trust store used in validations is 
 - javax.net.ssl.trustStore=/home/colinpaice/ssl/ssl2/trust.jks
 - javax.net.ssl.trustStorePassword=zpassword
 - javax.net.ssl.trustStoreType=jks
 # 
-- jdk.tls.client.protocols=TLSv1.2
-- jdk.tls.server.protocols=TLSv1.2
-- # jdk.tls.client.cipherSuites="TLS_AES_256_GCM_SHA384"
-- # jdk.tls.server.cipherSuites="TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384"
-- # jdk.tls.disabledAlgorithms="RSA_PSS, RSASSA-PSS"
-- # jdk.certpath.disabledAlgorithms="RSA_PSS,RSASSA-PSS"
+- <jdk.tls.client.protocols=TLSv1.2 specify the protocol for the client if in doubt leave it out>
+- <jdk.tls.server.protocols=TLSv1.2 specify the protocol for the client if in doubt leave it out>
+- < // jdk.tls.client.cipherSuites="TLS_AES_256_GCM_SHA384" force the client to use the specified entry>
+- < // jdk.tls.server.cipherSuites="TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384" force the server to use the specified entry>
+- < // jdk.tls.disabledAlgorithms="RSA_PSS, RSASSA-PSS" add this to the java security file entry>
+- < // jdk.certpath.disabledAlgorithms="RSA_PSS,RSASSA-PSS" add this to the java security file entry>
 
 
 
