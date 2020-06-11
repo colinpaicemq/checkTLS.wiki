@@ -23,4 +23,8 @@ You can use additional keywords for example
 
 [[Contents of property file|Contents of properties file]]
 
+## Using a web browser
+One of the problems of using a web browser is that the key store and trust store are stored in a format which Java cannot easily process.
+[See how to extract the data into a "standard format"|NSSDB]]
+
 
