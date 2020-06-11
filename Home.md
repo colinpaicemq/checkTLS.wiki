@@ -26,18 +26,18 @@ statements in <...> are optional
 - <checkKS=1 validate and display the keystore>
 - <checkTS=1 validate and display the trust store>
 - port=8443 the port to be used for client and server 
-- # host is used by the client
+- // host is used by the client
 - host=localhost the host name to be used by the client
 - # define where the certificate to be used is stored
 - javax.net.ssl.keyStorePassword=password
 - javax.net.ssl.keyStoreType=pkcs12
 - javax.net.ssl.keyStore=/home/colinpaice/ssl/ssl2/rsapss.p12
 - <alias=usethisone> if the keystore has more than one entry, specify the entry to use
-# define where the trust store used in validations is 
+- // define where the trust store used in validations is 
 - javax.net.ssl.trustStore=/home/colinpaice/ssl/ssl2/trust.jks
 - javax.net.ssl.trustStorePassword=zpassword
 - javax.net.ssl.trustStoreType=jks
-# 
+- // 
 - <jdk.tls.client.protocols=TLSv1.2 specify the protocol for the client if in doubt leave it out>
 - <jdk.tls.server.protocols=TLSv1.2 specify the protocol for the client if in doubt leave it out>
 - < // jdk.tls.client.cipherSuites="TLS_AES_256_GCM_SHA384" force the client to use the specified entry>
