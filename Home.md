@@ -20,6 +20,8 @@ You can use additional keywords for example
 - -Djava.security.properties=/home/colinpaice/eclipse-workspace-C/sslJava/bin/serverdisabled.properties
 
 ## Contents of property file
+
+
 statements in <...> are optional 
  
 - // this line is ignored, so are lines beginning with #
