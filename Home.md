@@ -1,6 +1,6 @@
 # Documentation for checkTLS
 
- [Link Text](Contents of properties file)
+ [Link Text](wiki/Contents of properties file)
 ## Introduction
 I found when using the MQCONSOLE or MQWEB interface (using IBM Liberty web server) to MQ, the hardest part was getting the digitial certificates to work.  
 There were many settings required, and often the only error messages were generic "problem with certificate".   I wrote a shell script to display and extract information from certificates, which was fine for checking the keystores at each end, but not for the TLS handshake.
