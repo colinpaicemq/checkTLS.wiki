@@ -1,5 +1,5 @@
 # Documentation for checkTLS
-
+[[Link Text|Contents of properties file]]
  [Link Text](wiki/Contents of properties file)
 ## Introduction
 I found when using the MQCONSOLE or MQWEB interface (using IBM Liberty web server) to MQ, the hardest part was getting the digitial certificates to work.  
