@@ -1,6 +1,7 @@
 statements in <...> are optional 
  
-- // this line is ignored, so are lines beginning with #
+- // this line is ignored, so are lines beginning with 
+- \# this line is ignore
 - <_checkKS=0_ validate and display the keystore>
   - 0 Do not display entries
   - 1 Display a one line summary
@@ -9,7 +10,7 @@ statements in <...> are optional
   - 0 Do not display entries
   - 1 Display entries
 - _port=8443_ the port to be used for client and server 
-- // host is used by the client
+host is used by the client
 - _host=localhost_ the host name to be used by the client
 - // define where the certificate to be used is stored
 - _javax.net.ssl.keyStorePassword=password_
