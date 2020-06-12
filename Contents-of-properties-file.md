@@ -1,8 +1,11 @@
 statements in <...> are optional 
  
 - // this line is ignored, so are lines beginning with #
-- <_checkKS=1_ validate and display the keystore>
-- <_checkTS=1_ validate and display the trust store>
+- <_checkKS=0_ validate and display the keystore>
+-- 0 Do not display entries
+-- 1 Display a one line summary
+-- 2 Display all the information about the certificate
+- <_checkTS=0_ validate and display the trust store>
 - _port=8443_ the port to be used for client and server 
 - // host is used by the client
 - _host=localhost_ the host name to be used by the client
