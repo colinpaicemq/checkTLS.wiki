@@ -1,3 +1,4 @@
+
 Using tools like openssl and keytook, it is easy to create and process certificates in a variety of keystore formats - .pem .p12 pkcs12 and .jks.
 Web browsers use a Mozilla created database called nssd.   This is not so easy to use.
 ## How to find where the database is located
@@ -16,24 +17,19 @@ to find the matching files and display the changed date and time.
 ## Listing the contents of this keystore 
 Use the command 
 `certutil -L -d sql:/home/colinpaice/.pki/nssdb`
- `` 
-Certificate Nickname                                         Trust Attributes
-                                                             SSL,S/MIME,JAR/XPI
 
-myCACert                                                     C,,  
-mqwebss                                                      u,u,u
-SSCA6 - SSS                                                  ,,   
-ibmsys1                                                      u,u,u
-eccertdh                                                     u,u,u
-SSCA9 - SSS                                                  CT,c,C
-eccertrsa                                                    u,u,u
-SSCARSA - SSS                                                ,,   
-brainpoolP384r1                                              u,u,u
-secp521r                                                     u,u,u
-rsapss                                                       u,u,u
-colinpaice                                                   u,u,u
-colinpaicesECp256r1                                          u,u,u
- `` 
+  
+ | `Certificate Nickname`                                         | `Trust Attributes `  |
+ | ---                                                            | ---    |    
+ | `                                                            ` | `SSL,S/MIME,JAR/XPI` | 
+ | myCACert                                                     | `C,,  `  |   
+ | SSCA6 - SSS                                                  | `,,`  |
+ | eccertdh                                                     | `u,u,u` | 
+ | SSCA9 - SSS                                                 | `CT,c,C` |  
+ | eccertrsa                                                   | `u,u,u` |  
+ | SSCARSA - SSS                                               | `,, ` |  
+ | colinpaicesECp256r1                                         | `u,u,u` |  
+ 
 There are two columns of data
 1. The nickname or alias of the record
 2. The trust information.
@@ -43,7 +39,35 @@ The first column of the trust attributes is the SSL/TLS
 - C Trusted CA
 - T Trusted CA for client authentication 
 
-However sometimes these values are not displayed.
-SSCA8 - SSS                                                  CT,c,c
+However sometimes these values are not displayed.  For example
+
+`Amazon   ,,`
+
+Just assume these are the pre supplied CA certificates.
+
+Sometimes the name has the DN's Organisation as part of the name, for example 
+`SSCARSA - SSS`, other times it does not, for example `ca6`.
+These are the nicknames (or aliases) used when adding the certificate.  If you use the browser to display the certificates the internal information is displayed, not the alias.
+
+Use the `certutil` command to extract certificates.  You need to extract the certificate(s) to be identify the client, and the certificates used to authentic the server's certificate.
+
+`certutil -L -d sql:/home/colinpaice/.pki/nssdb -n "SSCARSA - SSS"  -a > sscarss.pem `
+You can pipe this into keytool for example 
+
+ `alias="-alias MYKEY" `  
+ `sql="-d sql:/home/colinpaice/.pki "`    
+ `keystore="-keystore myTrustStore.jks" `   
+ `storepass="-storepass password"`   
+ `keytool="keytool -import $alias as $keystore $storepass -trustcacerts -noprompt  "`    
+ `certutil -L -a -n "$1"  $sql  | $keytool`  
+
+
+
+
+
+
+
+
+
 
 
