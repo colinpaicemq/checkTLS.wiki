@@ -52,13 +52,14 @@ These are the nicknames (or aliases) used when adding the certificate.  If you u
 Use the `certutil` command to extract certificates.  You need to extract the certificate(s) to be identify the client, and the certificates used to authentic the server's certificate.
 
 `certutil -L -d sql:/home/colinpaice/.pki/nssdb -n "SSCARSA - SSS"  -a > sscarss.pem `
-You can pipe this into keytool for example 
+
+You can import the .pem file into a key or trust store, or you can pipe this into keytool for example 
 
  `alias="-alias MYKEY" `  
  `sql="-d sql:/home/colinpaice/.pki "`    
  `keystore="-keystore myTrustStore.jks" `   
  `storepass="-storepass password"`   
- `keytool="keytool -import $alias as $keystore $storepass -trustcacerts -noprompt  "`    
+ `keytool="keytool -import $alias $keystore $storepass -trustcacerts -noprompt  "`    
  `certutil -L -a -n "$1"  $sql  | $keytool`  
 
 
