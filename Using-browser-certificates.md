@@ -1,3 +1,4 @@
+It is easier to export certificates from the browser keystore using the browser facilities.  If you want to automate it, I've put some instructions below.
 
 Using tools like openssl and keytook, it is easy to create and process certificates in a variety of keystore formats - .pem .p12 pkcs12 and .jks.
 Web browsers use a Mozilla created database called nssd.   This is not so easy to use.
