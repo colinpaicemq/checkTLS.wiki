@@ -1,4 +1,27 @@
-statements in <...> are optional 
+# Example client file
+    checkKS=1
+    checkTS=1
+    tracetrust=0
+    printCipherSuites=0
+
+    # host=localhost
+    port=8443
+    java.security.debug=none
+
+    java.security.properties=/home/colinpaice/eclipse-workspace-C/sslJava/bin/serverdisabled.properties 
+
+    javax.net.ssl.keyStorePassword=password
+    javax.net.ssl.keyStoreType=pkcs12
+    javax.net.ssl.keyStore=/home/colinpaice/ssl/ssl2/rsapss.p12
+    #alias=colinpaice
+    
+    javax.net.ssl.trustStore=/home/colinpaice/ssl/ssl2/trust.jks
+    javax.net.ssl.trustStorePassword=zpassword
+    javax.net.ssl.trustStoreType=jks
+    jdk.tls.client.protocols=TLSv1.2
+    jdk.tls.server.protocols=TLSv1.2
+
+Statements in <...> are optional 
  
 - // this line is ignored, so are lines beginning with 
 - \# this line is ignore
