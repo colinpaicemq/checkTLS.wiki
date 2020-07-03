@@ -31,6 +31,8 @@ You can use additional keywords on the java command for example
 
 [[Contents of property file|Contents of properties file]]
 
-## Extracting certificates from a web browseer the hard way.
-One of the problems of using a web browser is that the key store and trust store are stored in a format which Java cannot easily process.
-[[See how to extract the data into a "standard format"|NSSDB]]
+# Extracting the certificates from a browser's keystore.
+I could not find an easy way for my java program to access the certificates in a browser's keystore.  
+See here 
+[here] (other_file.md) to see how to extract them via the browser, and create a keystore from them.
+
