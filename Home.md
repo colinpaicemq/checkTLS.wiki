@@ -34,5 +34,5 @@ You can use additional keywords on the java command for example
 # Extracting the certificates from a browser's keystore.
 I could not find an easy way for my java program to access the certificates in a browser's keystore.  
 See here 
-[here] (other_file.md) to see how to extract them via the browser, and create a keystore from them.
+[[here|Using browser certificates]] to see how to extract them via the browser, and create a keystore from them.
 
