@@ -1,3 +1,8 @@
+This section gives an example of
+1. [A client configuration file ](#example-client-file)
+2. [A server configuration file ](#example-server-file)
+
+
 # Example client file
     checkKS=1
     checkTS=1
@@ -51,3 +56,25 @@ Statements in <...> are optional
 - < // _jdk.tls.server.cipherSuites="TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384"_ force the server to use the specified entry>
 - < // _jdk.tls.disabledAlgorithms="RSA_PSS, RSASSA-PSS"_ add this to the java security file entry>
 - < // _jdk.certpath.disabledAlgorithms="RSA_PSS,RSASSA-PSS"_ add this to the java security file entry>
+
+# Example server file
+
+- checkKS=1  
+- checkTS=0
+- printCipherSuites=0
+- \# ignore this line 
+- \# specify which port to use
+- port=8443
+- \# standard Java security options
+- java.security.debug=none
+- java.security.properties=/home/colinpaice/eclipse-workspace-C/sslJava/bin/serverdisabled.properties 
+- \# the keystore and trust store should be copied from the mqwebuser.xml
+- \# include the passwords which may have been obscured
+- javax.net.ssl.keyStore=/home/colinpaice/ssl/ssl2/mqweb.p12
+- javax.net.ssl.keyStorePassword=password
+- javax.net.ssl.keyStoreType=pkcs12
+- javax.net.ssl.trustStore=/home/colinpaice/ssl/ssl2/trust.jks
+- javax.net.ssl.trustStorePassword=zpassword
+- javax.net.ssl.trustStoreType=jks
+
+- jdk.tls.server.protocols=TLSv1.2
